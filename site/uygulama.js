@@ -8,7 +8,8 @@
     cur0 = K;
     const C = R[K],
       { N, L, P, W, LN, PR } = C,
-      SL = !C.nm;
+      SL = C.P.some((p) => p[2]), // eğim biliniyor
+      NR = !C.nm; // pistler numarayla anılıyor
     let dead = false;
     const DN = C.dn,
       V = [2.5, 4, 7, 8];
@@ -212,8 +213,8 @@
     const nm = (k) => N[k][0] || '',
       min = (s) => Math.max(1, Math.round(s / 60)) + ' dk',
       num = (n) => n.length < 4,
-      pn = (n) => (SL ? n + ' numaralı pist' : `${C.nm[n]} (${n})`),
-      po = (n) => (SL ? n + ' numara' : `${n} ${C.nm[n]}`);
+      pn = (n) => (NR ? n + ' numaralı pist' : `${C.nm[n]} (${n})`),
+      po = (n) => (NR ? n + ' numara' : `${n} ${C.nm[n]}`);
     const ttl = (e) =>
       e.k == 'l'
         ? e.dn
@@ -222,7 +223,7 @@
         : e.k == 'w'
           ? 'Kısa geçiş'
           : num(e.n)
-            ? SL
+            ? NR
               ? `${e.n} numaralı pistten kay`
               : `${pn(e.n)} pistinden kay`
             : e.n;
@@ -233,7 +234,7 @@
       if (e.k == 'w') return nm(e.b) ? `Hedef: ${nm(e.b)}` : 'Piste çık';
       let t = `${DN[e.d]}${e.g ? `, en dik yeri %${e.g}` : ''}`;
       if (nx && nx.k == 'p')
-        t += `. Ayrımda ${num(nx.n) ? (SL ? nx.n + ' numaraya' : pn(nx.n) + ' pistine') : 'bağlantı pistine'} geç`;
+        t += `. Ayrımda ${num(nx.n) ? (NR ? nx.n + ' numaraya' : pn(nx.n) + ' pistine') : 'bağlantı pistine'} geç`;
       else if (nm(e.b)) t += `. Bitiş: ${nm(e.b)}`;
       return t;
     }
@@ -245,10 +246,10 @@
         : k == 'e'
           ? E[+v].k == 'l'
             ? E[+v].n + ' üzerinde'
-            : SL
+            : NR
               ? E[+v].n + ' numaralı pistte'
               : pn(E[+v].n) + ' pistinde'
-          : SL
+          : NR
             ? v + ' numaralı pistte'
             : pn(v) + ' pistinde';
     }
@@ -494,7 +495,7 @@
       } else if (lk) {
         const p = PI[lk];
         h.append(chip({ k: 'p', n: lk, d: p.d }));
-        b.textContent = SL ? lk + ' numaralı pistin eğimi' : pn(lk);
+        b.textContent = NR ? lk + ' numaralı pistin eğimi' : pn(lk);
         m.textContent = DN[p.d] + (SL ? ', en dik yerinde' : '');
         sl = mkd('div', SL ? '%' + p.g : uz(lk), 'hs');
         SL && sl.append(mkd('small', deg(p.g) + '°'));
@@ -543,7 +544,7 @@
       $('dt').textContent = !same && !ch ? 'Bugünün listesi yok' : `${PN - S.pc.length} pist, ${L.length - S.lc.length} lift açık`;
       $('dn').textContent =
         (ch ? 'Senin değiştirdiğin liste. ' : !same ? 'Harita eski listeye göre.' + ' ' : S.pc.length == PN ? 'Resmî sitede hepsi kapalı görünüyor. ' : '') +
-        'Resmî siteden alındı: ' +
+        (C.al || 'Resmî siteden alındı: ') +
         d.toLocaleDateString('tr', { day: 'numeric', month: 'long' }) +
         ' ' +
         d.toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' }) +
@@ -576,7 +577,7 @@
           t.append(i);
           b.dataset.n = n;
           b.append(chip({ k: 'p', n, d: p.d }), t, mkd('span', SL ? `%${p.g} · ${deg(p.g)}°` : uz(n)));
-          b.setAttribute('aria-label', SL ? `${n} numara, yüzde ${p.g}, ${deg(p.g)} derece` : `${po(n)}, ${uz(n)}`);
+          b.setAttribute('aria-label', SL ? `${po(n)}, yüzde ${p.g}, ${deg(p.g)} derece` : `${po(n)}, ${uz(n)}`);
           b.onclick = () => look(n);
           return b;
         }),
@@ -610,7 +611,7 @@
         c = ['#2c8a2b', '#0f86c6', '#d9000d', 'light-dark(#000,#e9eef2)'][p.d],
         a = deg(p.g),
         hd = mkd('h3');
-      hd.append(chip({ k: 'p', n, d: p.d }), `${n} numaralı pist, ${DN[p.d].toLowerCase()}`);
+      hd.append(chip({ k: 'p', n, d: p.d }), `${NR ? pn(n) : C.nm[n]}, ${DN[p.d].toLowerCase()}`);
       const g = document.createElementNS(NS, 'svg');
       g.setAttribute('viewBox', '0 0 214 124');
       g.setAttribute('role', 'img');
@@ -1239,10 +1240,17 @@
     $('web').href = C.web;
     $('web').textContent = C.host;
     $('cn').href = C.web;
+    $('cn').textContent = C.cn || 'Canlı durumu resmî sitede gör ›';
+    $('lt').textContent =
+      C.lt || 'Liste resmî sitedeki tablodan alındı. Tabelada farklı görürsen adına dokunup değiştir; rota yeniden hesaplanır.';
+    $('wl').textContent = C.lt ? 'Merkezin duyuruları:' : 'Resmî tablo:';
+    $('s21').textContent = C.lt ? 'Haberdeki duruma dön' : 'Sitedeki duruma dön';
     $('sh').textContent = SL ? 'Pist eğimi' : 'Pist uzunluğu';
     $('spl').textContent = SL ? 'Eğimine bakılan pist' : 'Bakılan pist';
     $('abt').textContent = SL ? 'Bütün pistler, dikten yumuşağa' : 'Bütün pistler, uzundan kısaya';
-    $('sn').textContent = SL
+    $('sn').textContent = C.sn
+      ? C.sn
+      : SL
       ? 'Değerler kayak haritasındaki en yüksek eğimlerdir; pistin geri kalanı daha yumuşaktır. Metre metre eğim verisi yayımlanmadığı için gösterilmiyor.'
       : 'Palandöken için pist eğimi yayımlanmadığından eğim gösterilmiyor. Zorluğu renkten anlayabilirsin.';
     $('spd').textContent = '1×';
@@ -1266,7 +1274,7 @@
         }
       };
       el('rect', { x: -3000, y: -3000, width: 9000, height: 4200, fill: '#7fb2d6' }, gB);
-      if (SL) {
+      if (K == 'erciyes') {
         p(
           'M-3000 760C-1200 560-500 640-100 610 120 590 260 520 420 560 560 595 640 540 760 520 1000 480 1300 500 1480 510 1640 470 1760 500 1880 560 1990 490 2100 540 2230 600 2600 560 3600 640 6000 760V6000H-3000Z',
           '#c3dbea',
@@ -1307,6 +1315,35 @@
         tr(1000, 960, 26, 240, 90, 0.7);
         tr(1980, 1010, 24, 180, 80, 0.7);
         tr(560, 1090, 20, 220, 90, 0.7);
+      } else if (K == 'yildiztepe') {
+        p(
+          'M-3000 1000C-1500 860-700 900 0 800 300 750 520 690 780 720 1000 740 1150 640 1400 610 1700 590 1950 680 2250 700 2700 740 3300 800 6000 900V6000H-3000Z',
+          '#c3dbea',
+        );
+        p(
+          'M-3000 1300C-1500 1150-500 1120 200 1010 600 940 900 800 1150 690 1300 620 1420 575 1530 570 1680 570 1800 630 1960 700 2200 810 2700 960 6000 1150V6000H-3000Z',
+          '#f4f9fc',
+        );
+        for (const d of [
+          'M1530 570C1480 720 1380 860 1250 1010 1130 1160 1080 1300 1100 1480 1010 1330 1010 1150 1120 980 1230 830 1400 720 1530 570Z',
+          'M1960 700C2080 850 2160 1050 2140 1300 2110 1500 2030 1640 1990 1820 1960 1640 2020 1450 2060 1250 2080 1040 2040 860 1960 700Z',
+          'M1530 570C1600 760 1700 900 1740 1080 1770 1240 1700 1380 1640 1520 1610 1360 1660 1220 1620 1060 1580 900 1540 740 1530 570Z',
+          'M200 1700C500 1600 700 1720 900 1900 1100 2060 1300 2080 1500 2060 1250 2180 1000 2160 800 2040 600 1930 400 1840 200 1700Z',
+          'M1000 2560C1300 2430 1700 2420 2100 2480 1800 2580 1400 2620 1000 2560Z',
+        ])
+          p(d, '#cfe2ef', 0.75);
+        for (const d of [
+          'M1530 570C1500 700 1450 800 1370 900 1390 800 1450 690 1530 570Z',
+          'M1960 700C2020 800 2060 900 2070 1010 2020 910 1980 810 1960 700Z',
+        ])
+          p(d, '#a9c8de', 0.7);
+        tr(1130, 1080, 40, 420, 640);
+        tr(1180, 1880, 26, 430, 330);
+        tr(2030, 1150, 26, 170, 900);
+        tr(420, 1250, 30, 240, 780);
+        tr(560, 1650, 18, 200, 420);
+        tr(1880, 1560, 12, 110, 520);
+        tr(700, 2280, 14, 420, 90);
       } else {
         p(
           'M-3000 1100 -900 900-300 990 120 860 420 930 760 820 1100 900 1500 800 1900 880 2300 790 2800 900 3500 820 6000 1000V6000H-3000Z',
@@ -1384,12 +1421,15 @@
             { x: N[k][1] - 9, y: N[k][2] - 9, width: 18, height: 18, rx: 4, fill: '#0d2437', stroke: '#fff', 'stroke-width': 3 },
             gB,
           );
-      if (SL) {
+      if (K == 'erciyes') {
         T(1121, 392, 'Zirve lifti');
         T(180, 962, 'Develi Kapı');
         T(341, 1040, 'Tekir Kapı');
         T(857, 966, 'Hisarcık Kapı');
         T(2120, 1112, 'Hacılar Kapı');
+      } else if (K == 'yildiztepe') {
+        T(1522, 545, 'Yıldıztepe zirvesi');
+        T(1810, 2330, 'Tesisler');
       } else {
         T(1040, 748, 'Ejder zirvesi');
         T(500, 2620, 'Ana istasyon');
@@ -1419,7 +1459,7 @@
     go();
   };
   boot(R[k0] ? k0 : 'erciyes');
-  // giriş ekranı: #erciyes ve #palandoken doğrudan merkezi açar, hash yoksa giriş görünür
+  // giriş ekranı: #erciyes, #palandoken ve #yildiztepe doğrudan merkezi açar, hash yoksa giriş görünür
   const go = () => {
     const k = location.hash.slice(1),
       on = !!R[k];

@@ -1,5 +1,5 @@
 // Önce internetten al; bağlantı yoksa ya da 4 saniyede gelmezse son kaydı göster.
-const AD = 'pist-2',
+const AD = 'pist-3',
   ILK = [
     './',
     'stil.css',
@@ -10,6 +10,7 @@ const AD = 'pist-2',
     'icon-192.png',
     'durum.json',
     'durum-palandoken.json',
+    'durum-yildiztepe.json',
   ];
 self.addEventListener('install', (e) =>
   e.waitUntil(

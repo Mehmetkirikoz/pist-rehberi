@@ -1,6 +1,6 @@
 # Kayak pist rehberi
 
-Erciyes ve Palandöken için pist haritası ve rota bulucu. Telefona uygulama gibi yüklenir, internet olmadan da açılır.
+Erciyes, Palandöken ve Yıldıztepe (Çankırı) için pist haritası ve rota bulucu. Telefona uygulama gibi yüklenir, internet olmadan da açılır.
 
 Site: https://mehmetkirikoz.github.io/pist-rehberi/
 
