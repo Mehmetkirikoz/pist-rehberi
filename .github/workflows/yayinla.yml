@@ -13,12 +13,9 @@ permissions:
 concurrency:
   group: yayin
 jobs:
-  yayinla:
+  hazirla:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Resmî listeleri oku
@@ -37,5 +34,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  # Ayrı iş: aynı işte yayın adımı, yeni yüklenen paketi bazen bulamıyor.
+  yayinla:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v4
