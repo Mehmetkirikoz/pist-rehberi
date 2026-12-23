@@ -27,6 +27,22 @@ const { chromium } = require('playwright'),
       await p.waitForTimeout(500);
       const tasma = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       yaz(tasma <= 0, `${ad}, ${k}: yatay taşma ${tasma} px`);
+      // çizgisi olan her pistin rozeti (bağlantıların adı) var mı; en yakın görünümde bütün adlar sığıyor mu
+      const [eksik, gizli] = await p.evaluate(async (k) => {
+        const var_ = (s) => new Set([...document.querySelectorAll(`[${s}]`)].map((e) => e.getAttribute(s))),
+          pist = R[k].P.filter((q) => q[4]).map((q) => q[0]),
+          roz = var_('data-pist'),
+          adi = var_('data-ad');
+        const eksik = pist.filter((n) => (n.length > 3 ? !adi.has(n) : !roz.has(n) || (R[k].nm && !adi.has(n))));
+        for (let i = 0; i < 12; i++) {
+          document.getElementById('zin').click();
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        const gizli = [...document.querySelectorAll('[data-ad]')].filter((e) => e.style.display == 'none').map((e) => e.dataset.ad);
+        document.getElementById('fit').click();
+        return [eksik, gizli];
+      }, k);
+      yaz(!eksik.length && !gizli.length, `${ad}, ${k}: etiketsiz pist ${eksik.length} ${eksik.join(', ')}; yakında gizli ad ${gizli.length} ${gizli.join(', ')}`);
       if (ad === 'telefon') continue;
       await p.evaluate(() => (document.getElementById('st').open = true));
       await p.click('#sall');

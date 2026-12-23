@@ -733,6 +733,7 @@
       gC = el('g'),
       gR = el('g'),
       gF = el('g'),
+      gN = el('g', { 'pointer-events': 'none' }),
       gM = el('g');
     const [X0, X1, Y0, Y1] = C.box;
     let cam = { x: 1000, y: 770, w: 900 },
@@ -740,6 +741,43 @@
       moved = 0;
     const size = () => [svg.clientWidth || 400, svg.clientHeight || 300];
     const hh = () => $('hud').offsetHeight + 14;
+    // pist adları: rozetin yanında ya da çizgi boyunca boş yer arar, sığmazsa yakınlaşana dek gizlenir
+    const adlar = [],
+      kutular = new Map();
+    let adK = 0;
+    const kutu = (e, k) => {
+      if (!kutular.has(e)) kutular.set(e, e.getBBox());
+      const b = kutular.get(e),
+        s = k * e.dataset.s,
+        x = +e.dataset.x,
+        y = +e.dataset.y;
+      return [x + b.x * s, y + b.y * s, x + (b.x + b.width) * s, y + (b.y + b.height) * s];
+    };
+    function adYerlestir(k) {
+      if (Math.abs(k / adK - 1) < 0.002) return;
+      adK = k;
+      const dolu = [...gB.querySelectorAll('[data-s]'), ...gC.querySelectorAll('[data-s]'), ...gM.querySelectorAll('[data-s]')]
+        .filter((e) => e != skier)
+        .map((e) => kutu(e, k));
+      for (const n in N) if (N[n][0]) dolu.push([N[n][1] - 10, N[n][2] - 10, N[n][1] + 10, N[n][2] + 10]);
+      for (const a of adlar) {
+        const w = (a.w / 2 + 1) * k,
+          h = 6 * k,
+          yer = ([x, y, dx, dy]) => [x + dx * k, y + dy * k],
+          bos = (c) => {
+            const [x, y] = yer(c);
+            return !dolu.some((d) => x - w < d[2] && x + w > d[0] && y - h < d[3] && y + h > d[1]);
+          },
+          c = a.son && bos(a.son) ? a.son : a.aday.find(bos);
+        a.son = c;
+        a.g.style.display = c ? '' : 'none';
+        if (!c) continue;
+        const [x, y] = yer(c);
+        a.g.dataset.x = x;
+        a.g.dataset.y = y;
+        dolu.push([x - w, y - h, x + w, y + h]);
+      }
+    }
     function view() {
       const [w, h] = size(),
         mx = C.tall ? Math.max(X1 - X0, ((Y1 - Y0) * w) / Math.max(60, h - hh())) : X1 - X0;
@@ -751,6 +789,7 @@
       svg.setAttribute('viewBox', `${cam.x - cam.w / 2} ${cam.y - H / 2} ${cam.w} ${H}`);
       const k = cam.w / w;
       gR.style.setProperty('--k', k);
+      adYerlestir(k);
       svg
         .querySelectorAll('[data-s]')
         .forEach((e) => e.setAttribute('transform', `translate(${e.dataset.x} ${e.dataset.y}) scale(${k * e.dataset.s})`));
@@ -772,6 +811,8 @@
       gF.replaceChildren();
       gC.replaceChildren();
       gM.replaceChildren();
+      kutular.clear();
+      adK = 0;
       veil.setAttribute('opacity', S.vo ? 0.6 : steps.length ? 0.35 : 0);
       if (S.vo) {
         const pl = (e, c, w, x = {}) =>
@@ -1395,11 +1436,54 @@
       E.filter((e) => e.k == 'l' && !e.dn).forEach((e) => pl(e, '#46535e', 1.6));
       ps.forEach((e) => pl(e, '#fff', 5));
       ps.forEach((e) => pl(e, col(e), 2.5));
-      for (const n of P.filter((q) => q[4] && num(q[0])).map((q) => q[0])) {
-        const es = ps.filter((e) => e.n == n),
-          e = es.reduce((a, b) => (plen(b.pts) > plen(a.pts) ? b : a)),
-          c = cut(e, 0.5).pts[0],
-          g = el('g', { 'data-s': 0.62, 'data-x': c[0], 'data-y': c[1] }, gB);
+      // rozet: en uzun parçanın ortası; başka rozete biniyorsa aynı pist üzerinde en boş yere kayar
+      const [gw, gh] = size(),
+        ara = 19 * (C.tall ? Math.max((X1 - X0) / gw, (Y1 - Y0) / gh) : (X1 - X0) / gw),
+        boy = (n) => ps.filter((e) => e.n == n).reduce((s, e) => s + plen(e.pts), 0),
+        rozet = [];
+      for (const n of P.filter((q) => q[4])
+        .map((q) => q[0])
+        .sort((a, b) => boy(a) - boy(b))) {
+        const es = ps.filter((e) => e.n == n).sort((a, b) => plen(b.pts) - plen(a.pts)),
+          e = es[0],
+          nk = [0.5, 0.35, 0.65, 0.2, 0.8].flatMap((t) => es.map((s) => cut(s, t).pts[0])),
+          uzak = (q) => Math.min(...rozet.map((r) => Math.hypot(r[0] - q[0], r[1] - q[1]))),
+          c = nk.find((q) => uzak(q) >= ara) || nk.reduce((a, b) => (uzak(b) > uzak(a) ? b : a)),
+          ad = num(n) ? C.nm?.[n] : n;
+        if (ad) {
+          const g = el('g', { 'data-s': 1, 'data-x': c[0], 'data-y': c[1], 'data-ad': n }, gN),
+            a = { y: 3.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 500, 'font-family': 'Rubik,sans-serif' };
+          el('text', { ...a, stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round', fill: '#fff' }, g).textContent = ad;
+          const w = el('text', { ...a, fill: ['#1f6b1e', '#0a5f8f', '#b3000b', '#000'][e.d] }, g);
+          w.textContent = ad;
+          const o = { g, w: 0, aday: [] };
+          o.olc = () => {
+            const y = w.getBBox().width / 2;
+            o.w = y * 2;
+            o.aday = [
+              ...(num(n)
+                ? [
+                    [...c, 0, 17],
+                    [...c, 0, -17],
+                    [...c, y + 13, 0],
+                    [...c, -y - 13, 0],
+                  ]
+                : []),
+              ...nk.flatMap((q) => [
+                [...q, y + 6, 0],
+                [...q, -y - 6, 0],
+                [...q, 0, 10],
+                [...q, 0, -10],
+              ]),
+            ];
+            o.son = null;
+          };
+          o.olc();
+          adlar.push(o);
+        }
+        if (!num(n)) continue;
+        rozet.push(c);
+        const g = el('g', { 'data-s': 0.62, 'data-x': c[0], 'data-y': c[1], 'data-pist': n }, gB);
         el('circle', { r: 14, fill: col(e), stroke: '#fff', 'stroke-width': 2 }, g);
         el(
           'text',
@@ -1437,7 +1521,17 @@
         T(560, 1625, 'Kuzey');
         T(1700, 2000, 'Vadi');
       }
+      // pist numaraları yer adlarının altında kalmasın
+      gB.append(...gB.querySelectorAll('[data-pist]'));
     }
+    // yazı tipi sonradan gelirse ad genişliklerini yeniden ölç
+    document.fonts?.ready.then(() => {
+      if (dead) return;
+      kutular.clear();
+      adlar.forEach((o) => o.olc());
+      adK = 0;
+      view();
+    });
     pull();
     try {
       calc();
