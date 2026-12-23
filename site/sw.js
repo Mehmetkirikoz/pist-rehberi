@@ -1,11 +1,13 @@
 // Önce internetten al; bağlantı yoksa ya da 4 saniyede gelmezse son kaydı göster.
-const AD = 'pist-3',
+const AD = 'pist-4',
   ILK = [
     './',
     'stil.css',
     'merkezler.js',
     'uygulama.js',
     'kurulum.js',
+    'kayis3d.js',
+    'three.js',
     'manifest.webmanifest',
     'icon-192.png',
     'durum.json',

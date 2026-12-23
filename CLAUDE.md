@@ -13,6 +13,8 @@ Erciyes, Palandöken ve Yıldıztepe (Çankırı) için etkileşimli pist harita
 - `site/stil.css`: bütün stiller
 - `site/merkezler.js`: `R` nesnesi, merkezlerin verisi
 - `site/uygulama.js`: `boot(K)` seçilen merkezi kurar; rota (`dijk`, `solve`), çizim (`draw`), animasyon (`tick`, `loop`). En altta giriş ekranı ve `#erciyes`, `#palandoken`, `#yildiztepe` adres yönlendirmesi
+- `site/kayis3d.js`: "Kayışı oynat"ın 3B, kayakçının gözünden görüntüsü; düğmeye basılınca yüklenir (`ac(o)`). WebGL yoksa ya da yüklenemezse `uygulama.js` içindeki harita animasyonu (`loop`) çalışır
+- `site/three.js`: three.js 0.188.0'ın yalnızca `kayis3d.js`'in kullandığı parçaları, esbuild ile paketlendi; elle değiştirme. Yeni bir three sınıfı gerekirse dosyanın sonundaki `export` listesine eklenerek yeniden paketlenmeli
 - `site/kurulum.js`, `site/sw.js`, `site/manifest.webmanifest`: yükleme ve çevrimdışı çalışma
 - `site/durum.json` (Erciyes), `site/durum-palandoken.json`: otomatik yazılır, elle değiştirme. `site/durum-yildiztepe.json` ise elle yazılır; merkez tablo yayımlamıyor
 - `guncelle/guncelle.js`: liste okuyucu. Liste eksikse eski dosyayı bırakır, tahmin yazmaz; bu davranışı koru
@@ -34,6 +36,7 @@ Erciyes, Palandöken ve Yıldıztepe (Çankırı) için etkileşimli pist harita
 5. `npm run kontrol`.
 
 ## Dikkat
+- 3B görüntüdeki çevre temsilîdir ve mesafe kısaltılmıştır; ekrandaki uyarıyı koru.
 - Pist, lift ve açık/kapalı bilgisi uydurma; resmî kaynaktan al. Yanlış bilgi dağda tehlikelidir. Listenin saati hep görünsün.
 - Merkezlerin harita görsellerini kopyalama; haritalar kendi şematik çizimimiz.
 - `site/` içindeki yollar göreli olmalı (site `/pist-rehberi/` altında çalışıyor).

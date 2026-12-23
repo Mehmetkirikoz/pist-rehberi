@@ -66,6 +66,20 @@ const { chromium } = require('playwright'),
       });
       yaz(!kotu.length, `${k}: ${n} nokta arasında rotasız çift ${kotu.length} ${kotu.slice(0, 5).join(', ')}`);
     }
+    // 3B kayış: açılıyor mu, ilerliyor mu, kapanınca harita kaldığı yerden sürüyor mu
+    if (merkezler.length) {
+      await p.goto(adres + '#' + merkezler[0]);
+      await p.click('#play');
+      const acildi = await p.waitForSelector('#fps', { timeout: 20000 }).then(() => true, () => false);
+      let gitti = false;
+      if (acildi) {
+        const en = () => p.evaluate(() => parseFloat(document.querySelector('.f-cubuk i').style.width) || 0);
+        const a = await en();
+        gitti = await p.waitForFunction((a) => parseFloat(document.querySelector('.f-cubuk i').style.width) > a, a, { timeout: 30000 }).then(() => true, () => false);
+        await p.click('.f-kapat');
+      }
+      yaz(acildi && gitti && !(await p.$('#fps')), `${ad}, ${merkezler[0]}: 3B kayış açıldı ${acildi}, ilerledi ${gitti}`);
+    }
     yaz(!js.length, `${ad}: sayfa hatası ${js.length} ${js.slice(0, 3).join(' | ')}`);
     await b.close();
   }

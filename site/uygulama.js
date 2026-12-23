@@ -1015,12 +1015,56 @@
       if (playing) requestAnimationFrame(loop);
       else hud();
     }
-    $('play').onclick = () => {
+    // kayakçının gözünden 3B görüntü (kayis3d.js); açılamazsa kayış haritada oynar
+    let uc = null;
+    $('play').onclick = async () => {
+      if (playing) {
+        playing = false;
+        hud();
+        return;
+      }
+      if (!steps.length || $('play').dataset.bekle) return;
       if (pos >= steps.length) pos = 0;
-      playing = !playing;
-      last = performance.now();
       setPick(null);
-      if (playing) requestAnimationFrame(loop);
+      const rota = steps;
+      $('play').dataset.bekle = 1;
+      $('play').textContent = 'Hazırlanıyor…';
+      try {
+        const m = await import('./kayis3d.js');
+        if (dead || rota != steps || $('panel').inert) return;
+        uc = m.ac({
+          steps: rota,
+          pos,
+          hiz: speed,
+          merkez: K,
+          cip: (i) => chip(rota[i]),
+          baslik: (i) => ttl(rota[i]),
+          alt: (i) => sub(rota[i], i),
+          ad: (i) => (rota[i].k == 'w' ? 'Kısa geçiş' : num(rota[i].n) ? (NR ? rota[i].n + ' numaralı pist' : C.nm[rota[i].n]) : rota[i].n),
+          bilgi: (i) => (rota[i].k == 'w' ? sub(rota[i], i) : DN[rota[i].d] + (rota[i].g ? `, en dik yeri %${rota[i].g}` : '')),
+          bitis: (i) => nm(rota[i].b) || (rota[i + 1] ? 'Pist ayrımı' : 'Bitiş'),
+          hedef: () => $('to').selectedOptions[0]?.textContent || '',
+          yer: (p) => (p >= rota.length ? rota.at(-1).pts.at(-1) : cut(rota[Math.floor(p)], p % 1).pts[0]),
+          kapandi: (p, h) => {
+            uc = null;
+            if (dead) return;
+            pos = p;
+            speed = h;
+            $('spd').textContent = speed + '×';
+            tick(true);
+            $('play').focus({ preventScroll: true });
+          },
+        });
+      } catch (e) {
+        console.warn('3B görüntü açılamadı', e);
+        if (dead || rota != steps) return;
+        playing = true;
+        last = performance.now();
+        requestAnimationFrame(loop);
+      } finally {
+        delete $('play').dataset.bekle;
+        if (!dead) hud();
+      }
     };
     $('next').onclick = () => {
       playing = false;
@@ -1251,6 +1295,7 @@
     stop = () => {
       dead = true;
       playing = false;
+      uc?.kapat(true);
       ro.disconnect();
     };
     // açık/kapalı dosyasını oku; yeni tablo geldiyse uygula
