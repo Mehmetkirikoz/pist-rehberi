@@ -163,7 +163,7 @@ async function palandoken(s) {
 (async () => {
   const b = await chromium.launch();
   let hata = 0;
-  for (const f of [erciyes, palandoken]) {
+  const oku = async (f) => {
     const s = await b.newPage({ locale: 'tr-TR' });
     try {
       await f(s);
@@ -172,7 +172,8 @@ async function palandoken(s) {
       console.log(`::warning::${f.name} yenilenemedi, eski liste kaldı. ${String(e.message).split('\n')[0]}`);
     }
     await s.close();
-  }
+  };
+  await Promise.all([erciyes, palandoken].map(oku));
   await b.close();
   if (hata == 2) console.log('::warning::İki liste de yenilenemedi.');
 })();

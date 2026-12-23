@@ -540,9 +540,9 @@
         n = new Date(),
         same = d.toDateString() == n.toDateString(),
         ch = [...S.lc].sort().join() != [...S0.lc].sort().join() || [...S.pc].sort().join() != [...S0.pc].sort().join();
-      $('dt').textContent = `${PN - S.pc.length} pist, ${L.length - S.lc.length} lift açık`;
+      $('dt').textContent = !same && !ch ? 'Bugünün listesi yok' : `${PN - S.pc.length} pist, ${L.length - S.lc.length} lift açık`;
       $('dn').textContent =
-        (ch ? 'Senin değiştirdiğin liste. ' : S.pc.length == PN ? 'Resmî sitede hepsi kapalı görünüyor. ' : '') +
+        (ch ? 'Senin değiştirdiğin liste. ' : !same ? 'Harita eski listeye göre.' : S.pc.length == PN ? 'Resmî sitede hepsi kapalı görünüyor. ' : '') +
         'Resmî siteden alındı: ' +
         d.toLocaleDateString('tr', { day: 'numeric', month: 'long' }) +
         ' ' +
@@ -1238,6 +1238,7 @@
     $('src').textContent = C.src;
     $('web').href = C.web;
     $('web').textContent = C.host;
+    $('cn').href = C.web;
     $('sh').textContent = SL ? 'Pist eğimi' : 'Pist uzunluğu';
     $('spl').textContent = SL ? 'Eğimine bakılan pist' : 'Bakılan pist';
     $('abt').textContent = SL ? 'Bütün pistler, dikten yumuşağa' : 'Bütün pistler, uzundan kısaya';
@@ -1448,12 +1449,13 @@
               ? { at: String(d.alindi), p: P - d.kapali_pistler.length, l: C.L.length - d.kapali_liftler.length }
               : { at: C.S0.at, p: P - C.S0.pc.length, l: C.L.length - C.S0.lc.length },
           t = new Date(o.at);
-        $('c-' + k).textContent = o.p + o.l ? `${o.p} pist, ${o.l} lift açık` : 'Hepsi kapalı görünüyor';
+        $('c-' + k).textContent = t.toDateString() != new Date().toDateString() ? 'Bugünün listesi yok' : o.p + o.l ? `${o.p} pist, ${o.l} lift açık` : 'Hepsi kapalı görünüyor';
         $('t-' + k).textContent = isNaN(t)
           ? ''
           : t.toLocaleDateString('tr', { day: 'numeric', month: 'long' }) +
             ' ' +
             t.toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' }) +
-            ' listesi';
+            ' listesi' +
+            (t.toDateString() == new Date().toDateString() ? '' : ', eski');
       });
 }

@@ -17,7 +17,6 @@ Erciyes ve Palandöken için etkileşimli pist haritası ve rota bulucu. Telefon
 - `site/durum.json` (Erciyes), `site/durum-palandoken.json`: otomatik yazılır, elle değiştirme
 - `guncelle/guncelle.js`: liste okuyucu. Liste eksikse eski dosyayı bırakır, tahmin yazmaz; bu davranışı koru
 - `.github/workflows/yayinla.yml`: `main` dalına her gönderimde ve aralık-nisan arasında 09.17, 12.17, 15.17'de (TSİ) listeleri okur, `site/` klasörünü GitHub Pages'e yayınlar
-- `araclar/gorev.ps1`: listeleri Windows zamanlanmış göreviyle okuyup gönderir ("Pist rehberi listesi", ayrı kopya: `%LOCALAPPDATA%\pist-rehberi-gorev`, günlük: `.git\gorev.log`)
 
 ## Merkez verisi (`R`)
 - `N`: istasyonlar ve pist ayrımları, `kod: [ad ya da 0, x, y]`. Adı 0 olan nokta yalnızca ayrımdır.
@@ -42,4 +41,6 @@ Erciyes ve Palandöken için etkileşimli pist haritası ve rota bulucu. Telefon
 ## Bilinen eksikler
 - Kayış yönleri ve kısa geçişler haritalardan yorumlandı, sahada doğrulanmadı.
 - Palandöken 11 ve 13C uzunlukları kayak haritasından, ana lift uzunlukları skiresort.com'dan; resmî listedeki değerler tutarsızdı.
-- `guncelle.js` yalnızca taklit sayfalarla denendi; GitHub sunucularından gerçek sitelere erişim doğrulanmadı.
+- Palandöken listesi GitHub'dan yenilenemiyor: ejder3200.com sunucu isteklerine Cloudflare bot doğrulaması gösteriyor (24 Aralık 2026). Korumayı aşmaya çalışma; çözüm merkezden izin ya da veri erişimi almak. Kullanıcı listelerin kendi bilgisayarından okunmasını istemiyor.
+- Erciyes sitesine GitHub'dan ulaşılıyor, ama site geceleri tabloyu kaldırıyor (08.30'a kadar); dolu tabloyla okuma henüz doğrulanmadı.
+- Liste bugüne ait değilse uygulama açık sayısı yerine "Bugünün listesi yok" yazar; bu uyarıyı koru.
