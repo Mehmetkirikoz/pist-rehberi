@@ -17,6 +17,7 @@ Erciyes ve Palandöken için etkileşimli pist haritası ve rota bulucu. Telefon
 - `site/durum.json` (Erciyes), `site/durum-palandoken.json`: otomatik yazılır, elle değiştirme
 - `guncelle/guncelle.js`: liste okuyucu. Liste eksikse eski dosyayı bırakır, tahmin yazmaz; bu davranışı koru
 - `.github/workflows/yayinla.yml`: `main` dalına her gönderimde ve aralık-nisan arasında 09.17, 12.17, 15.17'de (TSİ) listeleri okur, `site/` klasörünü GitHub Pages'e yayınlar
+- `araclar/gorev.ps1`: listeleri Windows zamanlanmış göreviyle okuyup gönderir ("Pist rehberi listesi", ayrı kopya: `%LOCALAPPDATA%\pist-rehberi-gorev`, günlük: `.git\gorev.log`)
 
 ## Merkez verisi (`R`)
 - `N`: istasyonlar ve pist ayrımları, `kod: [ad ya da 0, x, y]`. Adı 0 olan nokta yalnızca ayrımdır.
