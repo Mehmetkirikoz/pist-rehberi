@@ -542,7 +542,7 @@
         ch = [...S.lc].sort().join() != [...S0.lc].sort().join() || [...S.pc].sort().join() != [...S0.pc].sort().join();
       $('dt').textContent = !same && !ch ? 'Bugünün listesi yok' : `${PN - S.pc.length} pist, ${L.length - S.lc.length} lift açık`;
       $('dn').textContent =
-        (ch ? 'Senin değiştirdiğin liste. ' : !same ? 'Harita eski listeye göre.' : S.pc.length == PN ? 'Resmî sitede hepsi kapalı görünüyor. ' : '') +
+        (ch ? 'Senin değiştirdiğin liste. ' : !same ? 'Harita eski listeye göre.' + ' ' : S.pc.length == PN ? 'Resmî sitede hepsi kapalı görünüyor. ' : '') +
         'Resmî siteden alındı: ' +
         d.toLocaleDateString('tr', { day: 'numeric', month: 'long' }) +
         ' ' +
