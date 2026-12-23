@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kayak pist rehberi</title>
+<meta name="description" content="Erciyes ve Palandöken için pist haritası ve rota bulucu.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0a4f93"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pist rehberi">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head><body>
+<div id="home">
+<header class="hero">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f93"/><stop offset=".55" stop-color="#2583c6"/><stop offset="1" stop-color="#9fd6f3"/></linearGradient><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d7eaf6"/></linearGradient></defs>
+<path fill="url(#gs)" d="M0 0H1200V800H0Z"/>
+<path fill="#6fb4de" d="M0 560C120 520 200 470 300 500S480 560 600 500 760 440 860 470 1060 540 1200 480V800H0Z"/>
+<path fill="url(#gw)" d="M330 800C480 700 600 610 700 500 770 420 830 330 905 262 925 246 940 250 955 268 1010 330 1080 420 1200 490V800Z"/>
+<path fill="#8fc0e0" d="M930 252C940 250 947 258 955 268 1010 330 1080 420 1200 490V800H1010C1040 690 980 640 1000 560 1015 490 950 430 958 370 963 330 925 300 930 252Z"/>
+<path fill="#b9d9ec" d="M700 500C740 520 720 570 760 600 710 610 690 660 600 690 640 630 660 560 700 500ZM860 305C870 350 850 390 880 430 840 440 830 480 790 500 800 430 810 370 860 305Z"/>
+<path fill="#f7fbfe" d="M0 660C160 610 330 640 520 690S900 730 1200 650V800H0Z"/>
+<path fill="#d3e7f4" d="M0 745C240 700 430 720 640 760S1000 780 1200 735V800H0Z"/>
+<path fill="none" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 17" d="M925 275C890 340 950 390 890 450S760 520 800 585 900 640 850 690"/>
+<path fill="none" stroke="#0a2c4d" stroke-width="2.5" d="M1200 335 640 640"/>
+<g fill="#0a2c4d"><path d="M1118 380v17M968 461v17M818 543v17" stroke="#0a2c4d" stroke-width="3"/><rect x="1094" y="396" width="48" height="36" rx="9"/><rect x="944" y="477" width="48" height="36" rx="9"/><rect x="794" y="559" width="48" height="36" rx="9"/></g>
+<g fill="#bfe3f8"><path d="M1101 403h15v14h-15zM1120 403h15v14h-15zM951 484h15v14h-15zM970 484h15v14h-15zM801 566h15v14h-15zM820 566h15v14h-15z"/></g>
+<g fill="#1d4f57"><path d="M70 720l26-74 26 74zM112 732l20-58 20 58zM30 738l18-52 18 52zM1090 742l24-70 24 70zM1132 752l19-54 19 54zM1060 756l16-46 16 46z"/></g>
+<g transform="translate(850 700) rotate(14)" fill="none" stroke="#0a2c4d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="5" d="M-46 32H40Q50 32 54 25"/><path d="M-10 29 8 10-10-8"/><path stroke="#ff7a1a" stroke-width="13" d="M-9-8 6-32"/><path stroke-width="5" d="M4-24 24-14 38 30"/><circle cx="13" cy="-48" r="9" fill="#0a2c4d" stroke="none"/></g></svg>
+<div><h1>Kayak pist rehberi</h1><p class="ld">Dağda neredesin, nereye kayacaksın? Hangi pistten inip hangi lifte bineceğini haritada gör.</p>
+<nav class="rs" aria-label="Kayak merkezi seç"><a href="#erciyes"><b>Erciyes</b><strong id="c-erciyes">41 pist, 14 lift</strong><small id="t-erciyes"></small><em>Haritayı aç ›</em></a><a href="#palandoken"><b>Palandöken</b><strong id="c-palandoken">28 pist, 10 lift</strong><small id="t-palandoken"></small><em>Haritayı aç ›</em></a></nav>
+<div id="kur" hidden><button id="kurb" hidden>Telefona yükle</button><p id="kuri" hidden>Uygulama olarak yüklemek için Safari'de Paylaş düğmesine bas, sonra "Ana Ekrana Ekle"yi seç.</p></div></div>
+</header>
+<section class="bd"><div><h2>Rotanı pistin başında bul</h2><div class="g3">
+<div><h3>Yerini ve hedefini seç</h3><p>Haritaya dokun ya da listeden istasyon veya pist seç. En yakın restoranı tek dokunuşla bulabilirsin.</p></div>
+<div><h3>Seviyeni belirt</h3><p>Mavi, kırmızı ya da siyah. Rota, mümkün oldukça seviyenden zor pistlere girmez; giriyorsa uyarır.</p></div>
+<div><h3>Adım adım izle</h3><p>Lift sayısını, süreyi ve kayış uzunluğunu gör, kayışı haritada oynat.</p></div>
+</div></div></section>
+<section class="bd sf"><div><h2>Dağda son söz tabelanındır</h2><div class="g3">
+<div><h3>Liste gecikebilir</h3><p>Açık pistler merkezlerin sitesinden aralıklarla alınır. Listenin saatine bak, pist başındaki tabelaya uy.</p></div>
+<div><h3>Haritalar şematik</h3><p>Çizimler ölçekli değildir, süreler tahmindir ve kuyruğu içermez.</p></div>
+<div><h3>Acil durumda 112</h3><p>Alo Erciyes 0352 342 39 17.<br>Palandöken 0442 317 08 04.</p></div>
+</div></div></section>
+<footer><div><p>Bağımsız bir rehberdir. Erciyes ve Palandöken kayak merkezleriyle resmî bir bağı yoktur.</p><p>Açık ve kapalı bilgisinin kaynağı: <a href="https://kayserierciyes.com.tr/pist-ve-teleferik-bilgisi">kayserierciyes.com.tr</a> ve <a href="https://www.ejder3200.com/merkez/lok-01/canli-bilgi?tab=pistes">ejder3200.com</a>. Palandöken lift uzunlukları: <a href="https://www.skiresort.com/en/ski-resort/palandoeken-ejder-3200-world-ski-center/test-result/lifts-cable-cars/">skiresort.com</a>.</p></div></footer>
+</div>
+<section id="map" aria-label="Pist haritası"><svg id="svg" role="img" aria-label="Erciyes kayak haritası; rota üzerinde çizilir"></svg>
+<button id="clr">Tüm seçimleri temizle</button>
+<div id="zoom"><button id="zin" aria-label="Yakınlaş">+</button><button id="zout" aria-label="Uzaklaş">−</button><button id="fit" aria-label="Rotanın tümünü göster">Tümü</button></div>
+<div id="hud" aria-live="polite"></div></section>
+<main id="panel">
+<button id="hm">‹ Ana sayfa</button>
+<div class="seg" id="mk" role="group" aria-label="Kayak merkezi"><button data-k="erciyes" aria-pressed="true">Erciyes</button><button data-k="palandoken" aria-pressed="false">Palandöken</button></div>
+<div><h1 id="h">Erciyes pist rehberi</h1><p class="note" id="sum"></p></div>
+<div id="dr"><p><b id="dt"></b><span class="note" id="dn" style="display:block"></span></p><div class="db"><button id="vo" aria-pressed="false">Açık pistleri göster</button></div></div>
+<div id="tot" hidden></div>
+<div class="play" id="pl"><button id="prev" aria-label="Önceki adım">‹</button><button id="play" class="go">Kayışı oynat</button><button id="spd" aria-label="Oynatma hızı">1×</button><button id="next" aria-label="Sonraki adım">›</button></div>
+<div class="msg" id="msg" role="status"></div>
+<div class="pt">
+<div class="fld"><label for="from">Neredeyim</label><select id="from"></select><button id="pf" aria-pressed="false">Haritadan</button></div>
+<div class="fld"><label for="to">Nereye gideceğim</label><select id="to"></select><button id="pt" aria-pressed="false">Haritadan</button></div>
+<div><p style="font-weight:500;margin-bottom:4px">En zor hangi pistten kayarım</p><div class="seg" id="lvl"><button data-l="1">Mavi, kolay</button><button data-l="2">Kırmızı, orta</button><button data-l="3">Siyah, zor</button></div></div>
+<div class="row"><button id="swap">Yönü çevir</button><button id="food">En yakın restoran</button><button id="gate">En yakın kapı</button></div>
+</div>
+<section id="ss"><h2 id="sh">Pist eğimi</h2><div class="fld" style="margin-bottom:8px"><label for="sp" id="spl">Eğimine bakılan pist</label><select id="sp" style="grid-column:1/-1"></select></div><div class="slp" id="slp"></div><p class="cap" id="rbt">Bu rotadaki pistler</p><div class="bars" id="rb"></div><details><summary id="abt">Bütün pistler</summary><div class="bars" id="ab"></div></details><p class="note" id="sn">Değerler kayak haritasındaki en yüksek eğimlerdir; pistin geri kalanı daha yumuşaktır. Metre metre eğim verisi yayımlanmadığı için gösterilmiyor.</p></section>
+<section id="sa"><h2>Adım adım</h2><ol id="steps"></ol></section>
+<section id="so"><h2 id="opth">Buradan nereye kayabilirim</h2><div class="row" id="opts"></div></section>
+<section><h2>Hazır rotalar</h2><div class="row" id="pre"></div></section>
+<details id="st"><summary>Bugün ne açık?</summary><p class="note">Liste resmî sitedeki tablodan alındı. Tabelada farklı görürsen adına dokunup değiştir; rota yeniden hesaplanır.</p><div class="row" style="margin-top:10px"><button id="s21">Sitedeki duruma dön</button><button id="sall">Hepsi açık</button></div><div class="tog"><h3>Liftler</h3><div class="row" id="tl"></div><h3>Pistler</h3><div class="row" id="tp"></div></div>
+<p class="note" style="margin-top:12px">Resmî tablo: <a id="web" href="https://kayserierciyes.com.tr/pist-ve-teleferik-bilgisi">kayserierciyes.com.tr</a></p></details>
+<section class="note"><p><b>Yardım gerekirse:</b> <span id="tel"></span></p><p style="margin-top:8px">Bu sayfa GPS konumunu okuyamaz; yerini sen seçersin. <span id="src"></span> Pistte tabelalar ve görevliler esastır. Haritaya bakmadan önce pistin kenarında dur.</p></section>
+</main>
+<script src="merkezler.js"></script>
+<script src="uygulama.js"></script>
+<script src="kurulum.js"></script>
+</body></html>

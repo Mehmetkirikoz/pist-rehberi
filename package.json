@@ -1,0 +1,14 @@
+{
+  "name": "pist-rehberi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Erciyes ve Palandöken için pist haritası ve rota bulucu",
+  "scripts": {
+    "baslat": "node araclar/sunucu.js",
+    "kontrol": "node araclar/kontrol.js",
+    "guncelle": "node guncelle/guncelle.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

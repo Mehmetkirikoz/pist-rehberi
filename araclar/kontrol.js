@@ -1,0 +1,59 @@
+// Değişiklikten sonra çalıştır: npm run kontrol
+// Her merkezde, her şey açık ve seviye siyahken, bütün nokta çiftlerinde rota çıkıyor mu; sayfa hatasız ve taşmasız mı bakar.
+const { chromium } = require('playwright'),
+  sunucu = require('./sunucu');
+(async () => {
+  const s = sunucu();
+  await new Promise((r) => s.listen(0, '127.0.0.1', r));
+  const adres = `http://localhost:${s.address().port}/`,
+    tarayici = await chromium.launch();
+  let hata = 0;
+  const yaz = (tamam, m) => {
+    console.log((tamam ? 'TAMAM ' : 'HATA  ') + m);
+    if (!tamam) hata++;
+  };
+  for (const [ad, boyut] of [
+    ['telefon', { width: 390, height: 844 }],
+    ['bilgisayar', { width: 1200, height: 850 }],
+  ]) {
+    const b = await tarayici.newContext({ viewport: boyut, serviceWorkers: 'block' });
+    const p = await b.newPage();
+    const js = [];
+    p.on('pageerror', (e) => js.push(e.message));
+    await p.goto(adres);
+    const merkezler = await p.$$eval('#mk button', (x) => x.map((y) => y.dataset.k));
+    for (const k of merkezler) {
+      await p.goto(adres + '#' + k);
+      await p.waitForTimeout(500);
+      const tasma = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      yaz(tasma <= 0, `${ad}, ${k}: yatay taşma ${tasma} px`);
+      if (ad === 'telefon') continue;
+      await p.evaluate(() => (document.getElementById('st').open = true));
+      await p.click('#sall');
+      await p.click('[data-l="3"]');
+      const [n, kotu] = await p.evaluate(() => {
+        const el = (i) => document.getElementById(i),
+          sec = (e, v) => {
+            e.value = v;
+            e.onchange({ target: e });
+          },
+          kotu = [];
+        const v = [...el('from').options].map((o) => o.value).filter(Boolean);
+        for (const a of v)
+          for (const c of v)
+            if (a !== c) {
+              sec(el('from'), a);
+              sec(el('to'), c);
+              if (/yol yok|bağlantı görünmüyor/.test(el('msg').textContent)) kotu.push(a + ' > ' + c);
+            }
+        return [v.length, kotu];
+      });
+      yaz(!kotu.length, `${k}: ${n} nokta arasında rotasız çift ${kotu.length} ${kotu.slice(0, 5).join(', ')}`);
+    }
+    yaz(!js.length, `${ad}: sayfa hatası ${js.length} ${js.slice(0, 3).join(' | ')}`);
+    await b.close();
+  }
+  await tarayici.close();
+  s.close();
+  process.exit(hata ? 1 : 0);
+})();

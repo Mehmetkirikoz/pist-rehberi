@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Siteyi başlat", "type": "npm", "script": "baslat", "isBackground": true, "problemMatcher": [] },
+    { "label": "Kontrol et", "type": "npm", "script": "kontrol", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] }
+  ]
+}
